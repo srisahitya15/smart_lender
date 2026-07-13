@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Smart Lender - Advanced Machine Learning Loan Eligibility Prediction System. Predict loan approvals with high-accuracy AI models.">
+    <title>Smart Lender | Loan Eligibility Prediction System</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="{{ url_for('home') }}">
+                <i class="fa-solid fa-building-columns me-2 text-info fs-4"></i>
+                <span class="navbar-brand-text">SMART LENDER</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom {% if request.path == '/' %}active{% endif %}" href="{{ url_for('home') }}">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom {% if request.path == '/predict' %}active{% endif %}" href="{{ url_for('predict_route') }}">Eligibility Check</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom {% if request.path == '/dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom {% if request.path == '/about' %}active{% endif %}" href="{{ url_for('about') }}">About ML</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-custom {% if request.path == '/contact' %}active{% endif %}" href="{{ url_for('contact') }}">Support</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main class="py-5">
+        <div class="container">
+            {% if error_title %}
+            <div class="row justify-content-center">
+                <div class="col-md-8 text-center my-5">
+                    <div class="glass-container p-5">
+                        <i class="fa-solid fa-circle-exclamation text-danger fs-1 mb-4"></i>
+                        <h2 class="mb-3">{{ error_title }}</h2>
+                        <p class="text-secondary">{{ error_message }}</p>
+                        <a href="{{ url_for('home') }}" class="btn btn-gradient-primary mt-3">Return to Home</a>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+                {% block content %}{% endblock %}
+            {% endif %}
+        </div>
+    </main>
+
+    <!-- Loading Spinner Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="text-center">
+            <div class="loader mb-4"></div>
+            <h4 class="mb-2">Processing Loan Application</h4>
+            <p id="progressText" class="text-info font-monospace small">Evaluating criteria...</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-4 text-center">
+        <div class="container">
+            <p class="text-secondary mb-1">© 2026 Smart Lender Project. All rights reserved.</p>
+            <p class="text-secondary small">Engineered using Python, Flask, scikit-learn, XGBoost, and Bootstrap 5.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS script -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

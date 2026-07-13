@@ -1,0 +1,176 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="row mb-5">
+    <div class="col-12 text-center">
+        <h2 class="display-6"><i class="fa-solid fa-chart-line text-info me-2"></i>Analytics & Model Performance Dashboard</h2>
+        <p class="text-secondary">Comprehensive evaluation of EDA profiles and performance records for the trained models.</p>
+    </div>
+</div>
+
+<!-- Key Performance Indicators -->
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="glass-card text-center border-info">
+            <h6 class="text-info uppercase mb-2">Final Chosen Model</h6>
+            <h3 class="mb-2">{{ best_model.best_model_name }}</h3>
+            <p class="text-secondary small mb-0">Selected automatically based on testing accuracy.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="glass-card text-center">
+            <h6 class="text-secondary uppercase mb-2">Training Accuracy</h6>
+            <h3 class="mb-2 text-success">{{ best_model.train_accuracy }}%</h3>
+            <p class="text-secondary small mb-0">Ensemble tuning threshold accuracy.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="glass-card text-center">
+            <h6 class="text-secondary uppercase mb-2">Testing Accuracy</h6>
+            <h3 class="mb-2 text-success">{{ best_model.test_accuracy }}%</h3>
+            <p class="text-secondary small mb-0">Generalization accuracy on unseen test data.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Tab Navigation for EDA & Models -->
+<div class="glass-container p-4 mb-5">
+    <ul class="nav nav-tabs nav-fill mb-4 border-secondary" id="dashboardTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link text-info active" id="models-tab" data-bs-toggle="tab" data-bs-target="#models" type="button" role="tab" aria-controls="models" aria-selected="true">
+                <i class="fa-solid fa-medal me-2"></i>Model Comparison
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link text-info" id="status-plots-tab" data-bs-toggle="tab" data-bs-target="#status-plots" type="button" role="tab" aria-controls="status-plots" aria-selected="false">
+                <i class="fa-solid fa-circle-nodes me-2"></i>Loan Demographics
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link text-info" id="dist-plots-tab" data-bs-toggle="tab" data-bs-target="#dist-plots" type="button" role="tab" aria-controls="dist-plots" aria-selected="false">
+                <i class="fa-solid fa-chart-simple me-2"></i>Distributions & Outliers
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link text-info" id="corr-plots-tab" data-bs-toggle="tab" data-bs-target="#corr-plots" type="button" role="tab" aria-controls="corr-plots" aria-selected="false">
+                <i class="fa-solid fa-circle-half-stroke me-2"></i>Correlations
+            </button>
+        </li>
+    </ul>
+
+    <div class="tab-content" id="dashboardTabsContent">
+        
+        <!-- Model Comparison Tab -->
+        <div class="tab-pane fade show active" id="models" role="tabpanel" aria-labelledby="models-tab">
+            <h4 class="mb-4 text-info"><i class="fa-solid fa-list-check me-2"></i>Algorithm Benchmark Performance (Trained on 10 Classifier Models)</h4>
+            <div class="table-responsive">
+                <table class="table table-custom table-hover">
+                    <thead>
+                        <tr>
+                            <th>Model Classifier Name</th>
+                            <th>Train Acc %</th>
+                            <th>Test Acc %</th>
+                            <th>Precision %</th>
+                            <th>Recall %</th>
+                            <th>F1 Score %</th>
+                            <th>ROC AUC %</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% if model_comparison %}
+                            {% for row in model_comparison %}
+                            <tr class="{% if row.Model == best_model.best_model_name %}table-active border-info{% endif %}">
+                                <td>
+                                    <strong>{{ row.Model }}</strong>
+                                    {% if row.Model == best_model.best_model_name %}
+                                    <span class="badge bg-info text-dark ms-2">Best Selected</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ row['Train Accuracy'] }}%</td>
+                                <td>{{ row['Test Accuracy'] }}%</td>
+                                <td>{{ row.Precision }}%</td>
+                                <td>{{ row.Recall }}%</td>
+                                <td>{{ row['F1 Score'] }}%</td>
+                                <td>{{ row['ROC AUC'] }}%</td>
+                            </tr>
+                            {% endfor %}
+                        {% else %}
+                            <tr>
+                                <td colspan="7" class="text-center text-warning">
+                                    <i class="fa-solid fa-triangle-exclamation me-2"></i>No model benchmark statistics found. Run model training first.
+                                </td>
+                            </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Demographics Tab -->
+        <div class="tab-pane fade" id="status-plots" role="tabpanel" aria-labelledby="status-plots-tab">
+            <h4 class="mb-4 text-info"><i class="fa-solid fa-users me-2"></i>Demographic Analysis and Approval Relations</h4>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <h5 class="text-secondary text-center small mb-2">Loan Approval Count (Y vs N)</h5>
+                    <img src="{{ url_for('static', filename='plots/loan_status_count.png') }}" class="img-fluid plot-img" alt="Loan Status Count">
+                </div>
+                <div class="col-md-6">
+                    <h5 class="text-secondary text-center small mb-2">Gender Category vs Approval status</h5>
+                    <img src="{{ url_for('static', filename='plots/gender_vs_loan_status.png') }}" class="img-fluid plot-img" alt="Gender vs Status">
+                </div>
+                <div class="col-md-6">
+                    <h5 class="text-secondary text-center small mb-2">Education Status vs Approval relations</h5>
+                    <img src="{{ url_for('static', filename='plots/education_vs_loan_status.png') }}" class="img-fluid plot-img" alt="Education vs Status">
+                </div>
+                <div class="col-md-6">
+                    <h5 class="text-secondary text-center small mb-2">Property Area (Urban, Rural) vs Approval</h5>
+                    <img src="{{ url_for('static', filename='plots/property_area_vs_loan_status.png') }}" class="img-fluid plot-img" alt="Property vs Status">
+                </div>
+                <div class="col-md-12">
+                    <h5 class="text-secondary text-center small mb-2">Credit History vs Approval Analysis</h5>
+                    <img src="{{ url_for('static', filename='plots/credit_history_analysis.png') }}" class="img-fluid plot-img" alt="Credit History Analysis">
+                </div>
+            </div>
+        </div>
+
+        <!-- Distributions Tab -->
+        <div class="tab-pane fade" id="dist-plots" role="tabpanel" aria-labelledby="dist-plots-tab">
+            <h4 class="mb-4 text-info"><i class="fa-solid fa-chart-column me-2"></i>Income and Requested Loan Distributions</h4>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <h5 class="text-secondary text-center small mb-2">Applicant and Co-Applicant Density Distribution</h5>
+                    <img src="{{ url_for('static', filename='plots/income_distribution.png') }}" class="img-fluid plot-img" alt="Income Distribution">
+                </div>
+                <div class="col-md-6">
+                    <h5 class="text-secondary text-center small mb-2">Requested Loan Amount Frequency Distribution</h5>
+                    <img src="{{ url_for('static', filename='plots/loan_amount_distribution.png') }}" class="img-fluid plot-img" alt="Loan Amount Distribution">
+                </div>
+                <div class="col-md-6">
+                    <h5 class="text-secondary text-center small mb-2">Applicant Monthly Income Histogram</h5>
+                    <img src="{{ url_for('static', filename='plots/applicant_income_histogram.png') }}" class="img-fluid plot-img" alt="Applicant Income Histogram">
+                </div>
+                <div class="col-md-6">
+                    <h5 class="text-secondary text-center small mb-2">Outlier Boxplots by Loan Approval Status</h5>
+                    <img src="{{ url_for('static', filename='plots/boxplots.png') }}" class="img-fluid plot-img" alt="Outlier Boxplots">
+                </div>
+            </div>
+        </div>
+
+        <!-- Correlations Tab -->
+        <div class="tab-pane fade" id="corr-plots" role="tabpanel" aria-labelledby="corr-plots-tab">
+            <h4 class="mb-4 text-info"><i class="fa-solid fa-link me-2"></i>Statistical Feature Relationships</h4>
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-8">
+                    <h5 class="text-secondary text-center small mb-2">Feature Correlation Heatmap Matrix</h5>
+                    <img src="{{ url_for('static', filename='plots/correlation_heatmap.png') }}" class="img-fluid plot-img mb-5" alt="Correlation Heatmap">
+                </div>
+                <div class="col-lg-8">
+                    <h5 class="text-secondary text-center small mb-2">Pairwise Numerical Feature Relations</h5>
+                    <img src="{{ url_for('static', filename='plots/pairplot.png') }}" class="img-fluid plot-img" alt="Pairplot Analysis">
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

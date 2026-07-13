@@ -1,0 +1,108 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="glass-container p-5 text-center">
+            
+            {% if status == 'Approved' %}
+                <!-- Approved Result Card -->
+                <div class="mb-4">
+                    <i class="fa-solid fa-circle-check text-success display-1 mb-3 animate-bounce"></i>
+                    <h2 class="text-success display-5 font-weight-bold">LOAN ELIGIBILITY APPROVED</h2>
+                    <p class="text-secondary mt-2">The applicant meets all underwriting and risk assessment criteria.</p>
+                </div>
+            {% else %}
+                <!-- Rejected Result Card -->
+                <div class="mb-4">
+                    <i class="fa-solid fa-circle-xmark text-danger display-1 mb-3"></i>
+                    <h2 class="text-danger display-5 font-weight-bold">LOAN ELIGIBILITY REJECTED</h2>
+                    <p class="text-secondary mt-2">The application does not satisfy standard lending parameters.</p>
+                </div>
+            {% endif %}
+
+            <!-- Confidence parameters -->
+            <div class="my-5 p-4 rounded-4" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05);">
+                <div class="row align-items-center">
+                    <div class="col-md-6 mb-3 mb-md-0">
+                        <h5 class="text-secondary mb-1">Model Decision Confidence</h5>
+                        <h2 class="display-6 font-monospace {% if status == 'Approved' %}text-success{% else %}text-danger{% endif %}">
+                            {{ confidence }}%
+                        </h2>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex justify-content-between mb-1 small">
+                            <span class="text-secondary">Approval Probability</span>
+                            <span class="text-info">{{ probability_approved }}%</span>
+                        </div>
+                        <div class="progress-bar-custom">
+                            <div class="progress-fill {% if status == 'Rejected' %}bg-danger{% endif %}" style="width: {{ probability_approved }}%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recommendations list -->
+            <div class="text-start mb-5">
+                <h4 class="mb-3 text-info"><i class="fa-solid fa-lightbulb me-2"></i>Actionable Financial Recommendations</h4>
+                <div class="glass-card p-4">
+                    <ul class="list-unstyled mb-0">
+                        {% for rec in recommendations %}
+                            <li class="d-flex align-items-start mb-3">
+                                {% if status == 'Approved' %}
+                                    <i class="fa-solid fa-circle-info text-success me-3 mt-1 fs-5"></i>
+                                {% else %}
+                                    <i class="fa-solid fa-triangle-exclamation text-warning me-3 mt-1 fs-5"></i>
+                                {% endif %}
+                                <span class="text-secondary small">{{ rec }}</span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Profile Summary -->
+            <div class="text-start mb-5">
+                <h4 class="mb-3 text-secondary"><i class="fa-solid fa-user-tie me-2"></i>Submitted Profile Summary</h4>
+                <div class="table-responsive">
+                    <table class="table table-custom table-borderless align-middle">
+                        <tbody>
+                            <tr>
+                                <td class="text-secondary small">Gender: <strong class="text-light">{{ input_data.Gender }}</strong></td>
+                                <td class="text-secondary small">Education: <strong class="text-light">{{ input_data.Education }}</strong></td>
+                            </tr>
+                            <tr>
+                                <td class="text-secondary small">Married: <strong class="text-light">{{ input_data.Married }}</strong></td>
+                                <td class="text-secondary small">Self-Employed: <strong class="text-light">{{ input_data.Self_Employed }}</strong></td>
+                            </tr>
+                            <tr>
+                                <td class="text-secondary small">Dependents: <strong class="text-light">{{ input_data.Dependents }}</strong></td>
+                                <td class="text-secondary small">Property Area: <strong class="text-light">{{ input_data.Property_Area }}</strong></td>
+                            </tr>
+                            <tr>
+                                <td class="text-secondary small">Applicant Income: <strong class="text-light">${{ input_data.ApplicantIncome|int }} / mo</strong></td>
+                                <td class="text-secondary small">Coapplicant Income: <strong class="text-light">${{ input_data.CoapplicantIncome|int }} / mo</strong></td>
+                            </tr>
+                            <tr>
+                                <td class="text-secondary small">Requested Loan Amount: <strong class="text-light">${{ input_data.LoanAmount|int }},000</strong></td>
+                                <td class="text-secondary small">Credit History: <strong class="text-light">{% if input_data.Credit_History == 1.0 %}Good{% else %}Poor{% endif %}</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="d-flex justify-content-center gap-3">
+                <a href="{{ url_for('predict_route') }}" class="btn btn-gradient-primary">
+                    <i class="fa-solid fa-rotate-left me-2"></i>Evaluate Another Profile
+                </a>
+                <a href="{{ url_for('dashboard') }}" class="btn btn-glass-secondary">
+                    <i class="fa-solid fa-chart-line me-2"></i>View Model Dashboard
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

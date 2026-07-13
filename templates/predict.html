@@ -1,0 +1,130 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="glass-container p-5">
+            <h2 class="text-center mb-4"><i class="fa-solid fa-calculator text-info me-2"></i>Loan Eligibility Predictor</h2>
+            <p class="text-secondary text-center mb-5">Please fill out the financial profile form below. Our machine learning system will evaluate eligibility parameters against historical underwriting databases.</p>
+            
+            {% if error %}
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                <i class="fa-solid fa-triangle-exclamation me-2"></i><strong>Prediction Error:</strong> {{ error }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endif %}
+
+            <form action="{{ url_for('predict_route') }}" method="POST" id="predictForm">
+                <div class="row g-4">
+                    
+                    <!-- Gender -->
+                    <div class="col-md-6">
+                        <label for="Gender" class="form-label">Gender</label>
+                        <select name="Gender" id="Gender" class="form-select form-glass-input form-glass-select">
+                            <option value="Male" {% if form_data and form_data.Gender == 'Male' %}selected{% endif %}>Male</option>
+                            <option value="Female" {% if form_data and form_data.Gender == 'Female' %}selected{% endif %}>Female</option>
+                        </select>
+                    </div>
+
+                    <!-- Married -->
+                    <div class="col-md-6">
+                        <label for="Married" class="form-label">Marital Status</label>
+                        <select name="Married" id="Married" class="form-select form-glass-input form-glass-select">
+                            <option value="No" {% if form_data and form_data.Married == 'No' %}selected{% endif %}>Single / Unmarried</option>
+                            <option value="Yes" {% if form_data and form_data.Married == 'Yes' %}selected{% endif %}>Married</option>
+                        </select>
+                    </div>
+
+                    <!-- Dependents -->
+                    <div class="col-md-6">
+                        <label for="Dependents" class="form-label">Number of Dependents</label>
+                        <select name="Dependents" id="Dependents" class="form-select form-glass-input form-glass-select">
+                            <option value="0" {% if form_data and form_data.Dependents == '0' %}selected{% endif %}>0</option>
+                            <option value="1" {% if form_data and form_data.Dependents == '1' %}selected{% endif %}>1</option>
+                            <option value="2" {% if form_data and form_data.Dependents == '2' %}selected{% endif %}>2</option>
+                            <option value="3+" {% if form_data and form_data.Dependents == '3+' %}selected{% endif %}>3 or more (3+)</option>
+                        </select>
+                    </div>
+
+                    <!-- Education -->
+                    <div class="col-md-6">
+                        <label for="Education" class="form-label">Education Level</label>
+                        <select name="Education" id="Education" class="form-select form-glass-input form-glass-select">
+                            <option value="Graduate" {% if form_data and form_data.Education == 'Graduate' %}selected{% endif %}>Graduate</option>
+                            <option value="Not Graduate" {% if form_data and form_data.Education == 'Not Graduate' %}selected{% endif %}>Not Graduate</option>
+                        </select>
+                    </div>
+
+                    <!-- Self Employed -->
+                    <div class="col-md-6">
+                        <label for="Self_Employed" class="form-label">Self Employed</label>
+                        <select name="Self_Employed" id="Self_Employed" class="form-select form-glass-input form-glass-select">
+                            <option value="No" {% if form_data and form_data.Self_Employed == 'No' %}selected{% endif %}>No</option>
+                            <option value="Yes" {% if form_data and form_data.Self_Employed == 'Yes' %}selected{% endif %}>Yes</option>
+                        </select>
+                    </div>
+
+                    <!-- Credit History -->
+                    <div class="col-md-6">
+                        <label for="Credit_History" class="form-label">Credit History</label>
+                        <select name="Credit_History" id="Credit_History" class="form-select form-glass-input form-glass-select">
+                            <option value="1.0" {% if form_data and form_data.Credit_History == '1.0' %}selected{% endif %}>Good Credit (No Defaults / Active repayment history)</option>
+                            <option value="0.0" {% if form_data and form_data.Credit_History == '0.0' %}selected{% endif %}>Poor Credit (Prior defaults / active penalties)</option>
+                        </select>
+                    </div>
+
+                    <!-- Applicant Income -->
+                    <div class="col-md-6">
+                        <label for="ApplicantIncome" class="form-label">Applicant Monthly Income ($)</label>
+                        <input type="number" step="any" min="0" name="ApplicantIncome" id="ApplicantIncome" class="form-control form-glass-input" placeholder="e.g. 5000" value="{{ form_data.ApplicantIncome|default('5000') }}" required>
+                        <div class="form-text text-secondary">Applicant's gross monthly salary.</div>
+                    </div>
+
+                    <!-- Coapplicant Income -->
+                    <div class="col-md-6">
+                        <label for="CoapplicantIncome" class="form-label">Co-Applicant Monthly Income ($)</label>
+                        <input type="number" step="any" min="0" name="CoapplicantIncome" id="CoapplicantIncome" class="form-control form-glass-input" placeholder="e.g. 1500" value="{{ form_data.CoapplicantIncome|default('0') }}" required>
+                        <div class="form-text text-secondary">Co-applicant's monthly income. Enter 0 if none.</div>
+                    </div>
+
+                    <!-- Loan Amount -->
+                    <div class="col-md-6">
+                        <label for="LoanAmount" class="form-label">Requested Loan Amount (in Thousands $)</label>
+                        <input type="number" step="any" min="1" name="LoanAmount" id="LoanAmount" class="form-control form-glass-input" placeholder="e.g. 120 (for $120,000)" value="{{ form_data.LoanAmount|default('120') }}" required>
+                        <div class="form-text text-secondary">Requested sum (e.g. 150 = $150,000).</div>
+                    </div>
+
+                    <!-- Loan Amount Term -->
+                    <div class="col-md-6">
+                        <label for="Loan_Amount_Term" class="form-label">Loan Term (in Days)</label>
+                        <select name="Loan_Amount_Term" id="Loan_Amount_Term" class="form-select form-glass-input form-glass-select">
+                            <option value="360" {% if not form_data or form_data.Loan_Amount_Term == '360' %}selected{% endif %}>360 Days (12 Months / 1 Year)</option>
+                            <option value="180" {% if form_data and form_data.Loan_Amount_Term == '180' %}selected{% endif %}>180 Days (6 Months)</option>
+                            <option value="240" {% if form_data and form_data.Loan_Amount_Term == '240' %}selected{% endif %}>240 Days (8 Months)</option>
+                            <option value="300" {% if form_data and form_data.Loan_Amount_Term == '300' %}selected{% endif %}>300 Days (10 Months)</option>
+                            <option value="480" {% if form_data and form_data.Loan_Amount_Term == '480' %}selected{% endif %}>480 Days (16 Months)</option>
+                        </select>
+                    </div>
+
+                    <!-- Property Area -->
+                    <div class="col-md-12">
+                        <label for="Property_Area" class="form-label">Property Location Area</label>
+                        <select name="Property_Area" id="Property_Area" class="form-select form-glass-input form-glass-select">
+                            <option value="Urban" {% if form_data and form_data.Property_Area == 'Urban' %}selected{% endif %}>Urban Area</option>
+                            <option value="Semiurban" {% if form_data and form_data.Property_Area == 'Semiurban' %}selected{% endif %}>Semiurban Area</option>
+                            <option value="Rural" {% if form_data and form_data.Property_Area == 'Rural' %}selected{% endif %}>Rural Area</option>
+                        </select>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="col-md-12 text-center mt-5">
+                        <button type="submit" class="btn btn-gradient-primary btn-lg px-5 py-3 fs-5">
+                            <i class="fa-solid fa-shield-halved me-2"></i>Evaluate Eligibility
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

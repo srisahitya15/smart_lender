@@ -1,0 +1,123 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="glass-container p-5">
+            <h2 class="text-center mb-4"><i class="fa-solid fa-circle-info text-info me-2"></i>About Smart Lender System</h2>
+            <p class="text-secondary text-center mb-5">Discover the technology stack, algorithmic metrics, and design methodology behind the Loan Eligibility Prediction System.</p>
+
+            <div class="row g-4 mb-5">
+                <div class="col-md-6">
+                    <div class="glass-card">
+                        <h4 class="text-info"><i class="fa-solid fa-layer-group me-2"></i>Underlying Architecture</h4>
+                        <p class="text-secondary small">Smart Lender operates using a hybrid analytics workflow. The data pipeline automatically cleans, normalizes, and encodes raw database parameters before submitting them to an ensemble classifier. Feature distributions are adjusted to minimize skewness, and scaling is performed dynamically during training and inference.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="glass-card">
+                        <h4 class="text-info"><i class="fa-solid fa-code me-2"></i>Technology Stack</h4>
+                        <ul class="list-unstyled text-secondary small mb-0">
+                            <li class="mb-2"><i class="fa-solid fa-angles-right text-info me-2"></i><strong>Flask Microframework</strong> for route structures</li>
+                            <li class="mb-2"><i class="fa-solid fa-angles-right text-info me-2"></i><strong>Scikit-Learn</strong> for classical pipelines & evaluations</li>
+                            <li class="mb-2"><i class="fa-solid fa-angles-right text-info me-2"></i><strong>XGBoost Ensemble</strong> for high-accuracy predictions</li>
+                            <li class="mb-2"><i class="fa-solid fa-angles-right text-info me-2"></i><strong>Seaborn / Matplotlib</strong> for visual EDA charts</li>
+                            <li class="mb-2"><i class="fa-solid fa-angles-right text-info me-2"></i><strong>Bootstrap 5 & Glassmorphism</strong> for custom web design</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-5">
+                <h4 class="text-info mb-3"><i class="fa-solid fa-table me-2"></i>Dataset Feature Reference</h4>
+                <div class="table-responsive">
+                    <table class="table table-custom table-bordered small">
+                        <thead>
+                            <tr>
+                                <th>Feature name</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                                <th>Preprocessing Applied</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Gender</strong></td>
+                                <td>Categorical</td>
+                                <td>Gender of the applicant (Male/Female)</td>
+                                <td>Imputed with Mode, Label Encoded (0/1)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Married</strong></td>
+                                <td>Categorical</td>
+                                <td>Marital status of the applicant (Yes/No)</td>
+                                <td>Imputed with Mode, Label Encoded (0/1)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Dependents</strong></td>
+                                <td>Categorical</td>
+                                <td>Number of dependents (0, 1, 2, 3+)</td>
+                                <td>Cleaned '3+' to '3', Imputed with Mode, One-Hot Encoded</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Education</strong></td>
+                                <td>Categorical</td>
+                                <td>Education status (Graduate/Not Graduate)</td>
+                                <td>Imputed with Mode, Label Encoded (0/1)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Self_Employed</strong></td>
+                                <td>Categorical</td>
+                                <td>Self-employed status (Yes/No)</td>
+                                <td>Imputed with Mode, Label Encoded (0/1)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>ApplicantIncome</strong></td>
+                                <td>Numerical</td>
+                                <td>Monthly income of the primary applicant ($)</td>
+                                <td>Imputed with Mean, Scaled with StandardScaler</td>
+                            </tr>
+                            <tr>
+                                <td><strong>CoapplicantIncome</strong></td>
+                                <td>Numerical</td>
+                                <td>Monthly income of the co-applicant ($)</td>
+                                <td>Imputed with Mean, Scaled with StandardScaler</td>
+                            </tr>
+                            <tr>
+                                <td><strong>LoanAmount</strong></td>
+                                <td>Numerical</td>
+                                <td>Requested loan amount in thousands ($)</td>
+                                <td>Imputed with Mean, Scaled with StandardScaler</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Loan_Amount_Term</strong></td>
+                                <td>Numerical</td>
+                                <td>Loan repayment term length in days</td>
+                                <td>Imputed with Mean, Scaled with StandardScaler</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Credit_History</strong></td>
+                                <td>Numerical</td>
+                                <td>Prior credit history status (1.0 = Good, 0.0 = Poor)</td>
+                                <td>Imputed with Mode (1.0), Scaled with StandardScaler</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Property_Area</strong></td>
+                                <td>Categorical</td>
+                                <td>Property location (Urban, Semiurban, Rural)</td>
+                                <td>Imputed with Mode, One-Hot Encoded</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <a href="{{ url_for('predict_route') }}" class="btn btn-gradient-primary">
+                    <i class="fa-solid fa-calculator me-2"></i>Open Eligibility Check
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

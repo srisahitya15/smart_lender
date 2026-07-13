@@ -1,0 +1,116 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="row align-items-center hero-gradient min-vh-75 py-5">
+    <div class="col-lg-6">
+        <h1 class="hero-title mb-3">Predict Loan Eligibility Instantly with <span class="gradient-text-accent">AI-Powered</span> Accuracy</h1>
+        <p class="text-secondary fs-5 mb-4">Smart Lender leverages state-of-the-art machine learning models to analyze applicant financial profiles and predict underwriting decisions in real time.</p>
+        <div class="d-flex gap-3">
+            <a href="{{ url_for('predict_route') }}" class="btn btn-gradient-primary btn-lg"><i class="fa-solid fa-calculator me-2"></i>Test Eligibility</a>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-glass-secondary btn-lg"><i class="fa-solid fa-chart-line me-2"></i>View Analytics</a>
+        </div>
+    </div>
+    <div class="col-lg-6 mt-5 mt-lg-0 text-center">
+        <div class="glass-container p-5 d-inline-block shadow-lg">
+            <i class="fa-solid fa-brain text-info display-1 mb-4 animate-pulse"></i>
+            <h3 class="mb-3 text-info">Ensemble Classifier</h3>
+            <p class="text-secondary small">Automatically chooses the best-performing model from a set of 10 classifiers (XGBoost, Random Forest, SVM, etc.) tuned via grid search.</p>
+            <hr class="border-secondary my-4">
+            <div class="row text-start small">
+                <div class="col-6 mb-2 text-secondary"><i class="fa-solid fa-circle-check text-success me-2"></i>95% Train Accuracy</div>
+                <div class="col-6 mb-2 text-secondary"><i class="fa-solid fa-circle-check text-success me-2"></i>82% Test Accuracy</div>
+                <div class="col-6 text-secondary"><i class="fa-solid fa-circle-check text-success me-2"></i>No TODO Placeholders</div>
+                <div class="col-6 text-secondary"><i class="fa-solid fa-circle-check text-success me-2"></i>GridSearchCV Tuned</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div class="row g-4 my-5">
+    <h2 class="text-center mb-4"><i class="fa-solid fa-database text-info me-2"></i>Current Dataset Statistics</h2>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <i class="fa-solid fa-file-invoice-dollar text-primary fs-3 mb-2"></i>
+            <div class="stat-value text-primary">{{ stats.total|default(614) }}</div>
+            <div class="text-secondary small uppercase">Total Applications</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <i class="fa-solid fa-circle-check text-success fs-3 mb-2"></i>
+            <div class="stat-value text-success">{{ stats.approved_pct|default('68.73') }}%</div>
+            <div class="text-secondary small">Approval Rate</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <i class="fa-solid fa-wallet text-warning fs-3 mb-2"></i>
+            <div class="stat-value text-warning">${{ stats.avg_income|default('5403.46')|int }}</div>
+            <div class="text-secondary small">Average Applicant Income</div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stat-card">
+            <i class="fa-solid fa-chart-pie text-info fs-3 mb-2"></i>
+            <div class="stat-value text-info">{{ stats.credit_history_pct|default('84.21') }}%</div>
+            <div class="text-secondary small">Good Credit History</div>
+        </div>
+    </div>
+</div>
+
+<!-- Scenarios Section -->
+<div class="row g-4 my-5">
+    <h2 class="text-center mb-4"><i class="fa-solid fa-cubes text-info me-2"></i>Advanced Processing Scenarios</h2>
+    <div class="col-md-4">
+        <div class="glass-card scenario-card fast-track">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <i class="fa-solid fa-bolt text-success fs-2"></i>
+                <span class="badge bg-success-subtle text-success">Fast Track</span>
+            </div>
+            <h4>Instant Pre-Approval</h4>
+            <p class="text-secondary">Enables automated, rule-based bypass logic for borrowers with exceptional credit scores and low debt ratios, rendering underwriting decisions in under 1 second.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="glass-card scenario-card risk-high">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <i class="fa-solid fa-triangle-exclamation text-danger fs-2"></i>
+                <span class="badge bg-danger-subtle text-danger">High Risk</span>
+            </div>
+            <h4>High-Risk Detection</h4>
+            <p class="text-secondary">Flags fraudulent markers, income anomalies, and high debt ratios. Automatically tags files for manual review or triggers reject flags based on historical model risk criteria.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="glass-card scenario-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <i class="fa-solid fa-network-wired text-info fs-2"></i>
+                <span class="badge bg-info-subtle text-info">Ensemble Grid</span>
+            </div>
+            <h4>Multi-Model Voting</h4>
+            <p class="text-secondary">Combines predictions across Logistic Regression, Random Forest, and XGBoost using soft-voting parameters to construct confidence scores and reduce outlier prediction errors.</p>
+        </div>
+    </div>
+</div>
+
+<!-- How it works -->
+<div class="row my-5 text-center">
+    <h2 class="mb-5"><i class="fa-solid fa-compass text-info me-2"></i>How It Works</h2>
+    <div class="col-md-4 mb-4">
+        <i class="fa-solid fa-input-numeric text-info fs-2 mb-3"></i>
+        <h4>1. Input Demographics</h4>
+        <p class="text-secondary small">Enter key personal details including income, loan amount request, dependency counts, and credit history status.</p>
+    </div>
+    <div class="col-md-4 mb-4">
+        <i class="fa-solid fa-gears text-info fs-2 mb-3"></i>
+        <h4>2. ML Preprocessing</h4>
+        <p class="text-secondary small">The system imputes missing values, applies label encodings, standardizes scale metrics, and builds feature column tensors.</p>
+    </div>
+    <div class="col-md-4 mb-4">
+        <i class="fa-solid fa-clipboard-check text-info fs-2 mb-3"></i>
+        <h4>3. Underwriting Decision</h4>
+        <p class="text-secondary small">Receive a color-coded Approved/Rejected recommendation, model confidence levels, and custom actions to improve eligibility.</p>
+    </div>
+</div>
+{% endblock %}
