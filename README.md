@@ -107,16 +107,18 @@ To launch the Flask localhost server:
 ```bash
 python app.py
 ```
-Open [http://127.0.0.1:5000/](http://127.0.0.1:5000/) in your browser.
+Open https://smart-lender-2-yppu.onrender.com in your browser.
 
 ---
 
 ## 8. Screenshots
 *(Visualizations are saved directly inside `static/plots/`)*
-- **Demographics Plot**: `static/plots/loan_status_count.png`
-- **Correlation Heatmap**: `static/plots/correlation_heatmap.png`
-- **Income Distributions**: `static/plots/income_distribution.png`
-- **Outlier Boxplots**: `static/plots/boxplots.png`
+- **Demographics Plot**: `<img width="1920" height="1080" alt="Screenshot (11)" src="https://github.com/user-attachments/assets/6e84ac62-8dc4-49f6-91a9-eef0cf1af913" />
+`
+- **Correlation Heatmap**: `<img width="1920" height="1080" alt="Screenshot (12)" src="https://github.com/user-attachments/assets/5643d6c5-bc09-491c-b99d-f5410c252c65" />
+`
+- **Income Distributions**: `<img width="1920" height="1080" alt="Screenshot (10)" src="https://github.com/user-attachments/assets/8a2050a2-c35d-4e2a-89e7-9833e40adb47" />
+`
 
 ---
 
@@ -129,4 +131,7 @@ Open [http://127.0.0.1:5000/](http://127.0.0.1:5000/) in your browser.
 ---
 
 ## 10. Team Member Details
-- **Sri Sahitya** ([@srisahitya15](https://github.com/srisahitya15)) - Machine Learning Engineer & Lead Developer
+- **Sri Sahitya** ([@srisahitya15](https://github.com/srisahitya15)) - Team Lead
+- **Baby Kamana** ([babykamana092@gmail.com)) - Team Member
+
+babykamana092@gmail.com
