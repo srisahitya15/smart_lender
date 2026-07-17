@@ -131,7 +131,8 @@ Open https://smart-lender-2-yppu.onrender.com in your browser.
 ---
 
 ## 10. Team Member Details
-- **Sri Sahitya** ([@srisahitya15](https://github.com/srisahitya15)) - Team Lead
+- **Sri Sahitya** ([@srisahitya15](https://github.com/srisahitya15)) 
+- **Sri Laxmi Sahitya** Gundapuneedi ([sahityachowdary15@gmail.com]) - Team lead
 - **Baby Kamana** ([babykamana092@gmail.com)) - Team Member
 - **Ippili Vamsi** ([ippilik87@gmail.com))  - Team Member
 
